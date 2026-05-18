@@ -1,0 +1,26 @@
+services:
+  - type: web_service
+    name: employee-performance-analytics-backend
+    env: node
+    branch: main
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    plan: free
+    envVars:
+      - key: MONGODB_URI
+        value: PASTE_MONGODB_URI_HERE
+      - key: JWT_SECRET
+        value: PASTE_JWT_SECRET_HERE
+      - key: OPENROUTER_API_KEY
+        value: PASTE_OPENROUTER_API_KEY_HERE
+
+  - type: static_site
+    name: employee-performance-analytics-frontend
+    env: static
+    branch: main
+    buildCommand: cd frontend && npm install && npm run build
+    root: frontend/dist
+    plan: free
+    envVars:
+      - key: VITE_API_URL
+        value: https://YOUR_BACKEND_SERVICE_URL/api

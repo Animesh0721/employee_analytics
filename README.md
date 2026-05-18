@@ -52,6 +52,16 @@ A complete production-ready MERN application for HR and administration teams. Th
    npm run dev
    ```
 
+## GitHub Push
+
+1. Create a new GitHub repository named `employee-performance-analytics`.
+2. Add the remote and push your local repository:
+   ```bash
+   git remote add origin https://github.com/<your-username>/employee-performance-analytics.git
+   git branch -M main
+   git push -u origin main
+   ```
+
 ## API Endpoints
 
 ### Auth
